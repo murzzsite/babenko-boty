@@ -1,32 +1,25 @@
 {
   "site": "https://coretech-ru22.ru",
   "updated": "2026-12-14",
-  "awaiting": [
-    {
-      "slug": "oplata-proshla-a-dostupa-net",
-      "path": "articles/oplata-proshla-a-dostupa-net.md",
-      "title": "Оплата прошла, а доступа нет: как проверить цепочку до запуска",
-      "description": "Ученик оплатил курс, а доступ не открылся. Как проверить цепочку оплаты и доступа до запуска продаж и что делать, если поломка уже случилась.",
-      "reading_time": "4 мин чтения",
-      "preview_url": "https://coretech-ru22.ru/blog/preview/bdad43c9cca4/oplata-proshla-a-dostupa-net/"
-    },
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "pochemu-bot-ne-vydaet-gayd",
-      "path": "articles/pochemu-bot-ne-vydaet-gayd.md",
       "title": "Почему бот не выдаёт гайд и как найти поломку",
-      "description": "Нажали кнопку, а гайд не пришёл? Разбираю по шагам, где рвётся выдача: кнопка, запуск бота, проверка подписки, файл. И как проверить самостоятельно.",
-      "reading_time": "4 мин чтения",
-      "preview_url": "https://coretech-ru22.ru/blog/preview/90364bbb3082/pochemu-bot-ne-vydaet-gayd/"
+      "date": "2026-12-21"
     },
     {
       "slug": "skolko-stoit-chat-bot",
-      "path": "articles/skolko-stoit-chat-bot.md",
       "title": "Сколько стоит чат-бот для эксперта и из чего складывается цена",
-      "description": "Цены на чат-боты для экспертов и онлайн-школ: выдача гайда, вебинарная воронка, магазин, техподдержка. От чего зависит сумма и что подготовить.",
-      "reading_time": "4 мин чтения",
-      "preview_url": "https://coretech-ru22.ru/blog/preview/b8686b0ac300/skolko-stoit-chat-bot/"
+      "date": "2026-12-28"
     }
   ],
-  "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "oplata-proshla-a-dostupa-net",
+      "title": "Оплата прошла, а доступа нет: как проверить цепочку до запуска",
+      "url": "https://coretech-ru22.ru/blog/oplata-proshla-a-dostupa-net/",
+      "date": "2026-12-14"
+    }
+  ]
 }
