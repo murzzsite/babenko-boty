@@ -1,0 +1,39 @@
+{
+  "siteName": "Дима Бабенко",
+  "siteUrl": "https://coretech-ru22.ru",
+  "lang": "ru",
+  "repo": "murzzsite/babenko-boty",
+  "ref": "56KX752SR7",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог",
+  "blogDescription": "Чат-боты и GetCourse для экспертов и онлайн-школ",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Дима Бабенко",
+    "jobTitle": "",
+    "type": "Person"
+  },
+  "ctaTitle": "Соберём вашу связку",
+  "ctaText": "Опишите запуск: что должен сделать человек и что должно прийти ему в ответ.",
+  "ctaButton": "Написать",
+  "ctaUrl": "/#contact",
+  "disclaimer": "",
+  "telegramNotify": true,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/privacy.html"
+  ],
+  "indexNowKey": "18e38ef6d30fae8b1da8d70c1282100b",
+  "previewSecret": "831c0c6dfc4fc62f",
+  "theme": {
+    "accent": "var(--blue)",
+    "bg": "var(--bg)",
+    "surface": "var(--paper)",
+    "ink": "var(--ink)",
+    "text": "var(--ink)",
+    "soft": "var(--mute)",
+    "accent-soft": "color-mix(in srgb, var(--blue) 9%, #ffffff)"
+  }
+}
