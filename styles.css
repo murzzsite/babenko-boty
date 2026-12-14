@@ -147,3 +147,12 @@ footer{padding:40px var(--pad);display:grid;gap:8px}
   .stops{display:block}
   .stops li{opacity:1;visibility:visible;translate:none;margin-bottom:34px}
 }
+
+.ny{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ny__card{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:260px;padding:32px;border-radius:24px;background:var(--ink);color:#fff;border-bottom:14px solid #6FF0BD}
+.ny__tag{color:#6FF0BD;font-weight:600}
+.ny__big{font:700 clamp(2rem,4.4vw,3.4rem)/1.05 var(--fd)}
+.ny__who{color:#B9C8C4}
+.ny h2+p{margin:16px 0 26px;max-width:46ch;color:var(--mute)}
+.ny__more{display:inline-block;margin-left:20px}
+@media(max-width:900px){.ny{grid-template-columns:1fr}.ny__more{display:block;margin:16px 0 0}}
