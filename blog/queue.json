@@ -1,13 +1,8 @@
 {
   "site": "https://coretech-ru22.ru",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "awaiting": [],
   "scheduled": [
-    {
-      "slug": "pochemu-bot-ne-vydaet-gayd",
-      "title": "Почему бот не выдаёт гайд и как найти поломку",
-      "date": "2026-12-21"
-    },
     {
       "slug": "skolko-stoit-chat-bot",
       "title": "Сколько стоит чат-бот для эксперта и из чего складывается цена",
@@ -15,6 +10,12 @@
     }
   ],
   "published": [
+    {
+      "slug": "pochemu-bot-ne-vydaet-gayd",
+      "title": "Почему бот не выдаёт гайд и как найти поломку",
+      "url": "https://coretech-ru22.ru/blog/pochemu-bot-ne-vydaet-gayd/",
+      "date": "2026-12-21"
+    },
     {
       "slug": "oplata-proshla-a-dostupa-net",
       "title": "Оплата прошла, а доступа нет: как проверить цепочку до запуска",

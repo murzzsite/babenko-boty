@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бот не выдаёт гайд: где искать поломку</title>
+<meta name="description" content="Нажали кнопку, а гайд не пришёл? Разбираю по шагам, где рвётся выдача: кнопка, запуск бота, проверка подписки, файл. И как проверить самостоятельно.">
+<link rel="canonical" href="https://coretech-ru22.ru/blog/pochemu-bot-ne-vydaet-gayd/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Бот не выдаёт гайд: где искать поломку">
+<meta property="og:description" content="Нажали кнопку, а гайд не пришёл? Разбираю по шагам, где рвётся выдача: кнопка, запуск бота, проверка подписки, файл. И как проверить самостоятельно.">
+<meta property="og:url" content="https://coretech-ru22.ru/blog/pochemu-bot-ne-vydaet-gayd/">
+<meta property="og:locale" content="ru_RU">
+
+<link rel="alternate" type="application/rss+xml" title="Дима Бабенко - блог" href="https://coretech-ru22.ru/feed.xml">
+<meta name="theme-color" content="#EDF1F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F4BD8'/%3E%3Cpath d='M3 16h8m10 0h8' stroke='%23fff' stroke-width='3'/%3E%3Crect x='10' y='10' width='6' height='12' rx='2' fill='%23fff'/%3E%3Crect x='18' y='10' width='4' height='12' rx='2' fill='%23FFB000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=Unbounded:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/motion.css">
+<link rel="stylesheet" href="/styles.css?v=2">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Почему бот не выдаёт гайд и как найти поломку","description":"Нажали кнопку, а гайд не пришёл? Разбираю по шагам, где рвётся выдача: кнопка, запуск бота, проверка подписки, файл. И как проверить самостоятельно.","inLanguage":"ru","datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":"https://coretech-ru22.ru/blog/pochemu-bot-ne-vydaet-gayd/","author":{"@type":"Person","name":"Дима Бабенко"},"publisher":{"@type":"Organization","name":"Дима Бабенко","url":"https://coretech-ru22.ru/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://coretech-ru22.ru/"},{"@type":"ListItem","position":2,"name":"Блог","item":"https://coretech-ru22.ru/blog/"},{"@type":"ListItem","position":3,"name":"Почему бот не выдаёт гайд и как найти поломку","item":"https://coretech-ru22.ru/blog/pochemu-bot-ne-vydaet-gayd/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Почему гайд получают люди без подписки?","acceptedAnswer":{"@type":"Answer","text":"Обычно бот не проверяет подписку или у него нет нужных прав в канале. Проверяйте два сценария: с подпиской и без неё."}},{"@type":"Question","name":"Сколько стоит бот выдачи гайда?","acceptedAnswer":{"@type":"Answer","text":"Бот выдачи гайда и сбора контактов стоит 3 000 ₽, выдача за подписку на Telegram-канал тоже 3 000 ₽. Это цены за разовую услугу."}},{"@type":"Question","name":"Сколько времени занимает сборка?","acceptedAnswer":{"@type":"Answer","text":"Обычно 1-5 дней. Точный срок зависит от состава работы и называется до старта."}},{"@type":"Question","name":"Нужно ли разбираться в технике?","acceptedAnswer":{"@type":"Answer","text":"Нет. Достаточно рассказать, что должен сделать человек и что вы хотите получить на выходе."}}]}</script>
+</head>
+<body class="b-page">
+<header class="top">
+  <a class="logo" href="/#top">
+    <svg viewBox="0 0 40 20" width="40" height="20" aria-hidden="true"><path d="M0 10h10M30 10h10" stroke="#1F4BD8" stroke-width="3"/><rect x="9" y="3" width="10" height="14" rx="3" fill="#1F4BD8"/><rect x="21" y="3" width="10" height="14" rx="3" fill="#FFB000"/></svg>
+    <span>Дима Бабенко</span>
+  </a>
+  <nav aria-label="Разделы">
+    <a href="/#joints" data-roll>Где рвётся</a>
+    <a href="/#board" data-roll>Услуги и цены</a>
+    <a href="/#way" data-roll>Как работаю</a>
+    <a href="/#faq" data-roll>Вопросы</a>
+  <!-- BLOGNAV:START --><a href="/blog/">Блог</a><!-- BLOGNAV:END --></nav>
+  <a class="btn btn--s" href="/#contact">Написать</a>
+</header>
+<main class="blog">
+
+<article class="b-article">
+  <nav class="b-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>/</span><a href="/blog/">Блог</a></nav>
+  
+  <header class="b-head">
+    <div class="b-meta"><span class="b-chip">Чат-боты</span><time datetime="2026-12-21">21 декабря 2026</time><span>4 мин чтения</span></div>
+    <h1>Почему бот не выдаёт гайд и как найти поломку</h1>
+    <p class="b-lead">Нажали кнопку, а гайд не пришёл? Разбираю по шагам, где рвётся выдача: кнопка, запуск бота, проверка подписки, файл. И как проверить самостоятельно.</p>
+    <p class="b-author">Автор: Дима Бабенко</p>
+  </header>
+  
+  <nav class="b-toc" aria-label="Содержание"><strong>Содержание</strong><ol><li><a href="#kak-proverit-vydachu-gayda-samostoyatelno">Как проверить выдачу гайда самостоятельно</a></li><li><a href="#shag-1-knopka">Шаг 1. Кнопка</a></li><li><a href="#shag-2-zapusk-bota">Шаг 2. Запуск бота</a></li><li><a href="#shag-3-proverka-podpiski">Шаг 3. Проверка подписки</a></li><li><a href="#shag-4-fayl">Шаг 4. Файл</a></li><li><a href="#shag-5-chto-proishodit-posle-vydachi">Шаг 5. Что происходит после выдачи</a></li><li><a href="#kak-iskat-prichinu-esli-vse-vyglyadit-pravilno">Как искать причину, если всё выглядит правильно</a></li><li><a href="#chastye-oshibki">Частые ошибки</a></li><li><a href="#chto-skazat-v-pervom-soobschenii">Что сказать в первом сообщении</a></li><li><a href="#kak-eto-delayu-ya">Как это делаю я</a></li></ol></nav>
+  <div class="b-content"><p>Если бот не выдаёт гайд, причина обычно на одном из стыков: кнопка ведёт не туда, бот не запустился, проверка подписки не срабатывает или файл не прикреплён к сообщению. По отдельности всё выглядит рабочим, а цепочка рвётся там, где одно звено передаёт действие другому.</p>
+<p>Ниже порядок проверки, который можно пройти без технических знаний.</p>
+<h2 id="kak-proverit-vydachu-gayda-samostoyatelno">Как проверить выдачу гайда самостоятельно</h2>
+<p>Пройдите весь путь так, как это делает незнакомый человек: с телефона, с аккаунта, который не связан с вашим каналом и ботом. Нажмите кнопку там, где её увидит подписчик, дождитесь бота, выполните условие и откройте файл. Записывайте, на каком шаге что-то пошло не так, и делайте снимки экрана.</p>
+<p>Проверять со своего рабочего аккаунта мало. Вы уже подписаны на канал, уже запускали бота и обычно имеете права администратора, поэтому часть поломок просто не проявится.</p>
+<h2 id="shag-1-knopka">Шаг 1. Кнопка</h2>
+<p>Что может быть не так:</p>
+<ul><li>ссылка ведёт на старого или тестового бота;</li><li>в ссылке потерялась часть, по которой бот понимает, какой материал выдать;</li><li>кнопка в новом посте правильная, а в закрепе осталась прежняя;</li><li>на телефоне ссылка открывается в браузере, а не в приложении.</li></ul>
+<p>Соберите все места, где стоит кнопка: закреп, посты, описание канала, сайт, рассылка. Нажмите на каждую. Заведите простой список этих мест, чтобы при следующей замене ничего не пропустить.</p>
+<h2 id="shag-2-zapusk-bota">Шаг 2. Запуск бота</h2>
+<p>После перехода человек должен увидеть понятное первое сообщение и кнопку запуска. Если после нажатия ничего не происходит, бот может быть выключен, отвязан от сервиса или сценарий сохранён, но не опубликован.</p>
+<p>Отдельно проверьте повторный заход. Человек, который уже запускал бота, нередко получает пустой экран или продолжение старой переписки вместо нового материала. Это особенно заметно, когда один бот выдаёт несколько гайдов.</p>
+<h2 id="shag-3-proverka-podpiski">Шаг 3. Проверка подписки</h2>
+<p>Здесь две противоположные поломки. В первой гайд получают все подряд: условие есть в тексте сообщения, а на деле бот его не проверяет. Во второй подписанный человек получает ответ «сначала подпишитесь».</p>
+<p>Чтобы проверка работала, боту нужны права в канале. Проверяйте оба случая:</p>
+<ol><li>Аккаунт без подписки. Гайд прийти не должен, а бот должен объяснить, что сделать.</li><li>Тот же аккаунт после подписки. Гайд должен прийти без повторного поиска кнопки.</li></ol>
+<p>Если после отказа человеку негде нажать «Проверить ещё раз», многие просто закроют переписку.</p>
+<h2 id="shag-4-fayl">Шаг 4. Файл</h2>
+<p>Бывает, что всё сработало, а открыть нечего: ссылка на облачный диск закрыта для посторонних, файл удалён или заменён, а бот отдаёт старую версию. Откройте материал с того же тестового телефона и пролистайте до конца. Проверьте ссылки внутри самого гайда: они тоже ведут куда-то и тоже могут устареть.</p>
+<h2 id="shag-5-chto-proishodit-posle-vydachi">Шаг 5. Что происходит после выдачи</h2>
+<p>Выдача гайда редко самоцель. Проверьте, что дальше:</p>
+<div class="b-table"><table><thead><tr><th>Что проверить</th><th>Как должно быть</th></tr></thead><tbody><tr><td>Контакт</td><td>появился в таблице с именем, контактом, источником и датой</td></tr><tr><td>Следующее сообщение</td><td>приходит в задуманное время и по смыслу</td></tr><tr><td>Купившие</td><td>не получают предложение купить повторно</td></tr><tr><td>Заявка</td><td>вы узнаёте о ней и можете ответить</td></tr></tbody></table></div>
+<blockquote><p><strong>Важно:</strong> меняли текст, ссылку или сценарий, значит пройдите путь ещё раз. Небольшая правка легко ломает соседний шаг.</p></blockquote>
+<h2 id="kak-iskat-prichinu-esli-vse-vyglyadit-pravilno">Как искать причину, если всё выглядит правильно</h2>
+<p>Двигайтесь по цепочке от начала и останавливайтесь на первом шаге, где результат не совпал с ожиданием. Не меняйте сразу несколько настроек: иначе будет непонятно, что помогло и что сломалось заново.</p>
+<p>Спросите у человека, который не получил гайд, что он видел на экране, с какого устройства заходил и по какой ссылке. Один снимок экрана часто заменяет долгую переписку. А пока ищете причину, отправьте ему файл вручную: он пришёл за пользой и не должен ждать окончания ремонта.</p>
+<h2 id="chastye-oshibki">Частые ошибки</h2>
+<ul><li>Проверять только с компьютера, хотя подписчики приходят с телефона.</li><li>Тестировать только удачный сценарий и не смотреть, что видит человек без подписки.</li><li>Хранить схему в голове. Нарисуйте на листе: кто что нажимает и куда передаются данные.</li><li>Запускать рекламу или прогрев до первой тестовой заявки.</li><li>Не назначать того, кто отвечает, если бот замолчал.</li></ul>
+<h2 id="chto-skazat-v-pervom-soobschenii">Что сказать в первом сообщении</h2>
+<p>Даже исправная цепочка теряет людей из-за непонятного текста. Первое сообщение должно отвечать на три вопроса: что человек получит, что нужно сделать и сколько это займёт. Одна просьба за раз работает лучше, чем список из подписки, анкеты и приглашения на эфир. Если спрашиваете контакт, объясните зачем и дайте ссылку на политику обработки данных.</p>
+<h2 id="kak-eto-delayu-ya">Как это делаю я</h2>
+<p>Сначала вы рассказываете, что запускаете. Я продумываю логику на схеме, затем собираю бота и подключаю интеграции. После этого отправляю тестовые заявки и смотрю, где они оказались. Вы получаете рабочий инструмент.</p>
+<p>Бот выдачи гайда и сбор контактов стоит 3 000 ₽. Остальные строки и сумму связки можно посчитать в разделе <a href="/#board">услуги и цены</a>.</p>
+<p>Если гайд не выдаётся и непонятно почему, <a href="/#contact">опишите свою цепочку</a>: разбор на 15-20 минут проходит в подарок.</p></div>
+  <section class="b-faq"><h2>Частые вопросы</h2><details><summary>Почему гайд получают люди без подписки?</summary><p>Обычно бот не проверяет подписку или у него нет нужных прав в канале. Проверяйте два сценария: с подпиской и без неё.</p></details><details><summary>Сколько стоит бот выдачи гайда?</summary><p>Бот выдачи гайда и сбора контактов стоит 3 000 ₽, выдача за подписку на Telegram-канал тоже 3 000 ₽. Это цены за разовую услугу.</p></details><details><summary>Сколько времени занимает сборка?</summary><p>Обычно 1-5 дней. Точный срок зависит от состава работы и называется до старта.</p></details><details><summary>Нужно ли разбираться в технике?</summary><p>Нет. Достаточно рассказать, что должен сделать человек и что вы хотите получить на выходе.</p></details></section>
+  
+  <aside class="b-cta"><h2>Соберём вашу связку</h2><p>Опишите запуск: что должен сделать человек и что должно прийти ему в ответ.</p><a class="btn btn--primary b-cta__btn" href="/#contact">Написать</a></aside>
+</article>
+<section class="b-related"><h2>Читайте также</h2><div class="b-grid"><article class="b-card">
+  
+  <div class="b-card__body">
+    <div class="b-meta"><span class="b-chip">GetCourse</span><time datetime="2026-12-14">14 декабря 2026</time><span>4 мин чтения</span></div>
+    <h3><a href="/blog/oplata-proshla-a-dostupa-net/">Оплата прошла, а доступа нет: как проверить цепочку до запуска</a></h3>
+    <p>Ученик оплатил курс, а доступ не открылся. Как проверить цепочку оплаты и доступа до запуска продаж и что делать, если поломка уже случилась.</p>
+    <a class="b-more" href="/blog/oplata-proshla-a-dostupa-net/">Читать статью</a>
+  </div>
+</article></div></section>
+</main>
+<footer>
+  <p>Дима Бабенко. Чат-боты и GetCourse под ключ, онлайн.</p>
+  <p><a href="/privacy.html">Политика конфиденциальности</a></p>
+  <p class="meta">*Instagram принадлежит компании Meta, деятельность которой признана экстремистской и запрещена в России.</p>
+</footer>
+<script src="/script.js" defer></script>
+
+<script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"babenko-boty",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+</body>
+</html>
