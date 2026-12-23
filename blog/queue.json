@@ -1,17 +1,13 @@
 {
   "site": "https://coretech-ru22.ru",
   "updated": "2026-12-23",
-  "awaiting": [
+  "awaiting": [],
+  "scheduled": [
     {
       "slug": "ny2027-01",
-      "path": "articles/ny2027-01.md",
       "title": "Как описать бизнес-задачу для чат-бота",
-      "description": "Перечислите действия пользователя, исходные данные и конечный результат, который нужен команде.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://coretech-ru22.ru/blog/preview/21f90da6c4e6/ny2027-01/"
-    }
-  ],
-  "scheduled": [
+      "date": "2027-01-21"
+    },
     {
       "slug": "ny2027-02",
       "title": "Бот для входящих обращений",
