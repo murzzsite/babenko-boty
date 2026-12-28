@@ -1,6 +1,6 @@
 {
   "site": "https://coretech-ru22.ru",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "awaiting": [],
   "scheduled": [
     {
@@ -42,14 +42,15 @@
       "slug": "ny2027-08",
       "title": "План автоматизации на январь",
       "date": "2027-01-18"
-    },
-    {
-      "slug": "skolko-stoit-chat-bot",
-      "title": "Сколько стоит чат-бот для эксперта и из чего складывается цена",
-      "date": "2026-12-28"
     }
   ],
   "published": [
+    {
+      "slug": "skolko-stoit-chat-bot",
+      "title": "Сколько стоит чат-бот для эксперта и из чего складывается цена",
+      "url": "https://coretech-ru22.ru/blog/skolko-stoit-chat-bot/",
+      "date": "2026-12-28"
+    },
     {
       "slug": "pochemu-bot-ne-vydaet-gayd",
       "title": "Почему бот не выдаёт гайд и как найти поломку",
