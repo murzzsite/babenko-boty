@@ -139,7 +139,61 @@ function loadChrome() {
 loadChrome();
 const theme = CFG.theme || {};
 
+// Use each published article’s cover unless the author supplied a separate image.
+const LINK_COVERS = {
+  "/blog/": [
+    "share-c526e2b8b990.png",
+    "Чат-боты и автоматизация"
+  ],
+  "/blog/skolko-stoit-chat-bot/": [
+    "share-2898022c57a5.png",
+    "Сколько стоит чат-бот для эксперта и из чего складывается цена"
+  ],
+  "/blog/pochemu-bot-ne-vydaet-gayd/": [
+    "share-d03ee7d1c7dc.png",
+    "Почему бот не выдаёт гайд и как найти поломку"
+  ],
+  "/blog/oplata-proshla-a-dostupa-net/": [
+    "share-f7b235054d42.png",
+    "Почему после оплаты не открывается доступ"
+  ],
+  "/blog/ny2027-01/": [
+    "share-8c6b3fa84742.png",
+    "Как описать бизнес-задачу для чат-бота"
+  ],
+  "/blog/ny2027-02/": [
+    "share-6e7748e1d58c.png",
+    "Бот для входящих обращений"
+  ],
+  "/blog/ny2027-03/": [
+    "share-9d40a15ee87f.png",
+    "Автоматизация повторяющихся действий"
+  ],
+  "/blog/ny2027-04/": [
+    "share-f1e3e5628bd8.png",
+    "Что проверить перед интеграцией"
+  ],
+  "/blog/ny2027-05/": [
+    "share-17e048527dc0.png",
+    "Как составить сценарий разговора в боте"
+  ],
+  "/blog/ny2027-06/": [
+    "share-50ce08ea973c.png",
+    "Как тестировать бот перед запуском"
+  ],
+  "/blog/ny2027-07/": [
+    "share-14a38bc8303e.png",
+    "Когда нужна доработка существующего бота"
+  ],
+  "/blog/ny2027-08/": [
+    "share-aa92b2e5a0e7.png",
+    "План автоматизации на январь"
+  ]
+};
 function page({ title, description, canonical, robots, ogImage, ogType = 'website', body, jsonld = [], bodyClass = '' }) {
+  const previewOnly = (robots || "").includes("noindex");
+  const cover = !ogImage && !previewOnly && canonical && canonical.startsWith(SITE + "/blog/")
+    ? (LINK_COVERS[canonical.slice(SITE.length)] || LINK_COVERS["/blog/"]) : null;
   return `<!DOCTYPE html>
 <html lang="${CFG.lang || 'ru'}">
 <head>
@@ -154,7 +208,10 @@ function page({ title, description, canonical, robots, ogImage, ogType = 'websit
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:locale" content="ru_RU">
-${ogImage ? `<meta property="og:image" content="${ogImage}">` : ''}
+${ogImage ? `<meta property="og:image" content="${ogImage}">` : cover ? `<meta property="og:image" content="${SITE}/images/blog-covers/${cover[0]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(cover[1])}">` : ''}
 <link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} - блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
