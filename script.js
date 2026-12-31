@@ -83,6 +83,27 @@ function withChecklistSource(lead) {
   const form = $('#leadForm'), note = $('#formNote');
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    {
+      const fields = e.currentTarget.elements;
+      if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
+      const feedback = document.getElementById('formNote');
+      const contactField = fields.phone;
+      const value = contactField.value.trim();
+      const digits = value.replace(/\D/g, '');
+      const phone = /^\+?[\d\s().–—-]+$/.test(value) && digits.length >= 8 && digits.length <= 15
+        && (!/^\+7/.test(value) || digits.length === 11);
+      const handle = /[\p{L}]/u.test(value) && value.length >= 3 && !/^(?:https?:\/\/)?t\.me\/?$/i.test(value);
+      if (!fields.name.value.trim()) {
+        feedback.textContent = 'Укажите, как к вам обращаться.';
+        fields.name.focus();
+        return;
+      }
+      if (!phone && !handle) {
+        feedback.textContent = 'Укажите полный номер телефона или ник в Telegram.';
+        contactField.focus();
+        return;
+      }
+    }
     const data = Object.fromEntries(new FormData(form));
     if (data._gotcha) return;
     if (!data.name.trim() || !data.phone.trim()) { note.textContent = 'Заполните имя и контакт'; return; }
@@ -91,14 +112,25 @@ function withChecklistSource(lead) {
     const btn = form.querySelector('button');
     btn.disabled = true;
     note.textContent = 'Отправляем…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
     try {
-      const res = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(data)) });
+      const res = await fetch(LEAD_ENDPOINT, { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(data)) });
       if (!res.ok) throw new Error(res.status);
       note.textContent = 'Заявка отправлена. Дима ответит вам по указанному контакту.';
       form.reset();
     } catch {
-      note.textContent = 'Заявка не отправилась. Напишите в Telegram: @dymbabenko';
+      const feedback = document.getElementById('formNote');
+      feedback.textContent = 'Не удалось подтвердить отправку. ';
+      const link = document.createElement('a');
+      link.href = 'https://t.me/dymbabenko';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Написать в Telegram';
+      link.style.cssText = 'display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px;text-decoration:underline;text-underline-offset:3px';
+      feedback.append(link);
     } finally {
+      clearTimeout(timer);
       btn.disabled = false;
     }
   });
