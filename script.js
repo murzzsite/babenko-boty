@@ -117,6 +117,8 @@ function withChecklistSource(lead) {
     try {
       const res = await fetch(LEAD_ENDPOINT, { signal: controller.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(data)) });
       if (!res.ok) throw new Error(res.status);
+      const receipt = await res.json();
+      if (!receipt || receipt.ok !== true) throw new Error('No delivery confirmation');
       note.textContent = 'Заявка отправлена. Дима ответит вам по указанному контакту.';
       form.reset();
     } catch {
